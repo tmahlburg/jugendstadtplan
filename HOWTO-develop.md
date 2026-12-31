@@ -37,3 +37,11 @@ Die Ausführung der Tests erfolgt über den Befehl (vorrausgesetzt man befindet 
 ```
 $ python3 manage.py test
 ```
+
+## Übersetzungen
+
+Die Oberfläche ist auf Deutsch geschrieben und wird ins Englische übersetzt, wenn die Browser-Sprache oder der Sprach-Cookie (der Schalter "EN"/"DE" oben rechts) Englisch verlangt. Die Texte werden mit Django übersetzt (`{% translate %}` in den Templates, `gettext_lazy` in Modellen und Formularen). Die englischen Texte liegen in ```locale/en/LC_MESSAGES/django.po``` und müssen nach Änderungen kompiliert werden (benötigt ```gettext```):
+```
+$ python3 manage.py compilemessages
+```
+Neue Texte kommen mit ```python3 manage.py makemessages -l en``` in die ```.po```-Datei.

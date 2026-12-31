@@ -1,7 +1,12 @@
 {% extends 'base.html' %}
 {% load static %}
+{% load filters %}
+{% load i18n %}
 {% block title %}Jugendstadplan{% endblock %}
 {% block navbar_position %}fixed{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{% static 'map/popup.css' %}">
+{% endblock %}
 
 {% block content %}
 <script src="{% static 'map/script.js' %}"></script>
@@ -21,7 +26,7 @@
   <ul class="modal-body menu" style="max-height:60%;overflow:auto">
     <li class="divider" data-content="TAGS"></li>
     <li class="menu-item">
-      <button class="btn" style="width:100%" onclick="uncheck_all()">Alle abwählen</button>
+      <button class="btn" style="width:100%" onclick="uncheck_all()">{% translate "Alle abwählen" %}</button>
     </li>
     {% for tag in tags %}
     <li class="menu-item">
@@ -34,18 +39,19 @@
     {% endfor %}
     <li class="divider"></li>
     <li class="menu-item">
-      <button class="btn" style="width:100%" onclick="close_modal_and_reload('{{ tags_json|escapejs }}')">Anwenden</button>
+      <button class="btn" style="width:100%" onclick="close_modal_and_reload('{{ tags_json|escapejs }}')">{% translate "Anwenden" %}</button>
     </li>
     <div hidden id="empty-tags-warning">
       <li class="divider"></li>
       <div class="toast toast-warning">
-        Keine Tags ausgewählt.
+        {% translate "Keine Tags ausgewählt." %}
       </div>
     </div>
   </ul>
 </div>
 {% endif %}
 <script>
+    window.suggestLinkText = "{% translate 'Hier einen neuen Ort vorschlagen' %}";
     setup_map({{ viewpoint  }}, {{ zoom }});
     {% if locations %}
         var i = 0;
@@ -53,42 +59,49 @@
         {% for location in locations %}
             {% if location.is_public %}
                 marker.push(L.marker([{{ location.latitude }}, {{ location.longitude }}]).addTo(map));
-                popup_content = '<container style="width:10em">'
+                popup_content = '<div class="popup-card">'
                                 {% if location.picture %}
-                                + '<img src="/{{ location.picture  }}" style="width:100%" alt="{{ location.title  }}">'
+                                + '<img class="popup-image" src="/{{ location.picture  }}" alt="{{ location.title  }}">'
                                 {% endif %}
-                                + '<strong>{{ location.title }}</strong><hr>'
-                                + 'Tags: <i>{{ location.tags  }}</i><br>'
+                                + '<div class="card-header">'
+                                + '<div class="card-title h5">{{ location.title }}</div>'
+                                + '<div class="chips">'
+                                + '{% for tag in location.tags|split:" " %}<span class="chip">{{ tag }}</span>{% endfor %}'
+                                + '</div>'
+                                + '</div>'
+                                + '<div class="card-body">'
                                 {% if location.description %}
-                                + '<blockquote>{{ location.description|linebreaksbr }}</blockquote><hr>'
-                                {% endif %}
-                                {% if location.homepage %}
-                                + '<a href="{{ location.homepage  }}" target="_blank">Homepage</a></br>'
-                                {% endif %}
-                                {% if location.facebook %}
-                                + '<a href="{{ location.facebook  }}" target="_blank">Facebook</a><br>'
-                                {% endif %}
-                                {% if location.instagram %}
-                                + '<a href="{{ location.instagram  }}" target="_blank">Instagram</a><br>'
-                                {% endif %}
-                                {% if location.tiktok %}
-                                + '<a href="{{ location.tiktok  }}" target="_blank">TikTok</a><br>'
-                                {% endif %}
-                                {% if location.twitter %}
-                                + '<a href="{{ location.twitter  }}" target="_blank">Twitter</a><br>'
+                                + '{{ location.description|linebreaksbr }}'
                                 {% endif %}
                                 {% if location.address %}
-                                + '{{ location.address|linebreaksbr  }}<br>'
+                                + '<p class="popup-address">{{ location.address|linebreaksbr  }}</p>'
                                 {% endif %}
                                 {% if location.opening_hours %}
-                                + '{{ location.opening_hours|linebreaksbr  }}<br>'
+                                + '<p class="popup-opening-hours">{{ location.opening_hours|linebreaksbr  }}</p>'
+                                {% endif %}
+                                + '</div>'
+                                + '<div class="card-footer">'
+                                {% if location.homepage %}
+                                + '<a class="btn btn-link btn-sm" href="{{ location.homepage  }}" target="_blank">Homepage</a>'
+                                {% endif %}
+                                {% if location.facebook %}
+                                + '<a class="btn btn-link btn-sm" href="{{ location.facebook  }}" target="_blank">Facebook</a>'
+                                {% endif %}
+                                {% if location.instagram %}
+                                + '<a class="btn btn-link btn-sm" href="{{ location.instagram  }}" target="_blank">Instagram</a>'
+                                {% endif %}
+                                {% if location.tiktok %}
+                                + '<a class="btn btn-link btn-sm" href="{{ location.tiktok  }}" target="_blank">TikTok</a>'
+                                {% endif %}
+                                {% if location.twitter %}
+                                + '<a class="btn btn-link btn-sm" href="{{ location.twitter  }}" target="_blank">Twitter</a>'
                                 {% endif %}
                                 {% if location.is_on_placem %}
-                                + '<i>Dieser Ort ist auch auf <a href="https://placem.de">PLACEm</a> zu finden</i>'
+                                + '<span class="popup-placem"><i>{% blocktranslate %}Dieser Ort ist auch auf <a href="https://placem.de">PLACEm</a> zu finden{% endblocktranslate %}</i></span>'
                                 {% endif %}
-                                + '<hr>'
-                                + '<a href="/propose_change?id={{ location.id }}">Änderung vorschlagen</a>'
-                                + '</container>'
+                                + '<a class="btn btn-sm" href="/propose_change?id={{ location.id }}">{% translate "Änderung vorschlagen" %}</a>'
+                                + '</div>'
+                                + '</div>'
                 marker[i].bindPopup(popup_content);
                 i++;
             {% endif %}
@@ -104,7 +117,7 @@
         div.innerHTML = '<ul class="menu hide-xl">' // if there is enough space
                       + '<li class="divider" data-content="TAGS"></li>'
                       + '<li class="menu-item">'
-                      +   '<button class="btn" style="width:100%" onclick="uncheck_all()">Alle abwählen</button>'
+                      +   '<button class="btn" style="width:100%" onclick="uncheck_all()">{% translate "Alle abwählen" %}</button>'
                       + '</li>'
                         {% for tag in tags %}
                       + '<li class="menu-item">'
@@ -117,16 +130,16 @@
                         {% endfor %}
                       + '<li class="divider"></li>'
                       + '<li class="menu-item">'
-                      +   '<button class="btn" style="width:100%" onclick="reload_with_filter(tags_json, false)">Anwenden</button>'
+                      +   '<button class="btn" style="width:100%" onclick="reload_with_filter(tags_json, false)">{% translate "Anwenden" %}</button>'
                       + '</li>'
                       + '<div hidden id="empty-tags-warning">'
                       +   '<li class="divider"></li>'
                       +   '<div class="toast toast-warning">'
-                      +       'Keine Tags ausgewählt.'
+                      +       '{% translate "Keine Tags ausgewählt." %}'
                       +   '</div>'
                       + '</div>'
                       + '</ul>'
-                      + '<button class="btn show-xl" onclick="document.getElementById(\'modal\').classList.add(\'active\')">Tags auswählen...</button>'; // if there isn't
+                      + '<button class="btn show-xl" onclick="document.getElementById(\'modal\').classList.add(\'active\')">{% translate "Tags auswählen..." %}</button>'; // if there isn't
             L.DomEvent.on(div, 'click', L.DomEvent.stopPropagation);
             L.DomEvent.on(div, 'wheel', L.DomEvent.stopPropagation);
             return div;

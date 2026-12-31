@@ -1,8 +1,9 @@
 {% extends 'base.html' %}
 {% load	static %}
 {% load	filters	%}
+{% load i18n %}
 
-{% block title %}Alle Orte{% endblock %}
+{% block title %}{% translate "Alle Orte" %}{% endblock %}
 
 {% block content %}
 <script	src="{%	static 'script.js' %}"></script>
@@ -10,10 +11,10 @@
 <div class="container">
 	<div class="columns">
 		<div class="column col-7 col-xl-8 col-lg-9 col-md-10 col-xs-12 col-sm-12 col-mx-auto">
-			<h1>Alle Orte</h1>
+			<h1>{% translate "Alle Orte" %}</h1>
 			{% if tags %}
 				<div class="form-group">
-					<label class="form-label">Orte mit folgenden Tags werden angezeigt:</label>
+					<label class="form-label">{% translate "Orte mit folgenden Tags werden angezeigt:" %}</label>
 					{% for tag in tags %}
 						<label class="form-checkbox	form-inline">
 							<input type="checkbox" name="tag" id="{{ tag.name	}}"
@@ -25,12 +26,12 @@
 						</label>
 					{% endfor %}
 					<label class="form-label">
-					<button	class="btn"	onclick="uncheck_all()">Alle abwählen</button>
-					<button	class="btn btn-primary"	onclick="reload_with_filter(JSON.parse('{{ tags_json|escapejs }}'))">Anwenden</button>
+					<button	class="btn"	onclick="uncheck_all()">{% translate "Alle abwählen" %}</button>
+					<button	class="btn btn-primary"	onclick="reload_with_filter(JSON.parse('{{ tags_json|escapejs }}'))">{% translate "Anwenden" %}</button>
 					</label>
 					<div hidden	id="empty-tags-warning">
 						<div class="toast toast-warning">
-							Du hast	keine Tags ausgewählt. Wähle mindestens	eine aus und versuch es	nochmal.
+							{% translate "Du hast keine Tags ausgewählt. Wähle mindestens eine aus und versuch es nochmal." %}
 						</div>
 					</div>
 				</div>
@@ -46,7 +47,7 @@
 										<section>
 											<h3>{{ location.title }}</h3>
 											<ul	style="list-style-type:none">
-												<li><i>Tags:
+												<li><i>{% translate "Tags:" %}
 													{% for tag in location.tags|split:"	" %}
 														<a href="/list/?tags={{	tag	}}">
 															{{ tag	}}
@@ -64,7 +65,7 @@
 													</li>
 												{% endif %}
 												{% if location.opening_hours %}
-													<li> Öffnungszeiten:<br	/>
+													<li> {% translate "Öffnungszeiten:" %}<br />
 														{{ location.opening_hours|linebreaksbr	}}
 													</li>
 												{% endif %}
@@ -95,14 +96,14 @@
 												{% endif %}
 												{% if location.is_on_placem	%}
 													<li><i>
-														Dieser Ort ist auch	auf	<a href="https://placem.de">PLACEm</a> zu finden.
+														{% blocktranslate %}Dieser Ort ist auch auf <a href="https://placem.de">PLACEm</a> zu finden.{% endblocktranslate %}
 													</i></li>
 												{% endif %}
 												<li>
-													<a href="/propose_change?id={{ location.id }}">Änderung vorschlagen</a>
+													<a href="/propose_change?id={{ location.id }}">{% translate "Änderung vorschlagen" %}</a>
 												</li>
 												<li>
-													<a href="/map/{{ location.latitude	}},{{ location.longitude }},18">Auf	der	Karte zeigen</a>
+													<a href="/map/{{ location.latitude	}},{{ location.longitude }},18">{% translate "Auf der Karte zeigen" %}</a>
 												</li>
 											</ul>
 										</section>
@@ -120,10 +121,10 @@
 					<div class="empty-icon">
 						<i class="icon icon-location"></i>
 					</div>
-					<p class="empty-title h5">Es wurden	noch keine Orte	hinzugefügt...</p>
-					<p class="empty-subtitle">Das kann man aber	ändern!</p>
+					<p class="empty-title h5">{% translate "Es wurden noch keine Orte hinzugefügt..." %}</p>
+					<p class="empty-subtitle">{% translate "Das kann man aber ändern!" %}</p>
 					<div class="empty-action">
-						<button	class="btn btn-primary"	onclick="location.href='/suggestion/'">Ort vorschlagen</button>
+						<button	class="btn btn-primary"	onclick="location.href='/suggestion/'">{% translate "Ort vorschlagen" %}</button>
 					</div>
 				</div>
 			{% endif %}

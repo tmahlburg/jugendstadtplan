@@ -50,7 +50,7 @@ Wechsle in das pipenv:
 $ pipenv install # only needed the first time
 $ pipenv shell
 ```
-Jetzt muss die Datenbank migriert, die statischen Dateien gesammelt und ein Nutzeraccount erstellt werden:
+Jetzt muss die Datenbank migriert, die Übersetzungen kompiliert (dafür muss ```gettext``` installiert sein), die statischen Dateien gesammelt und ein Nutzeraccount erstellt werden:
 ```
 $ ./manage.sh setup_prod
 ```

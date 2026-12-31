@@ -1,0 +1,10 @@
+<input type="hidden" name="{{ widget.name }}"{% if widget.value != None %} value="{{ widget.value }}"{% endif %}{% include "django/forms/widgets/attrs.html" %}>
+<div class="chips" data-tag-input-chips>
+{% for tag in widget.tags %}
+	<div class="chip">
+		<span class="chip-content">{{ tag }}</span>
+		<a href="#" class="btn btn-clear" aria-label="{{ tag }} entfernen" data-tag-remove="{{ tag }}"></a>
+	</div>
+{% endfor %}
+</div>
+<input type="text" data-tag-input="{{ widget.name }}"{% if widget.input_class %} class="{{ widget.input_class }}"{% endif %} placeholder="Tag hinzufügen und Enter drücken" autocomplete="off">

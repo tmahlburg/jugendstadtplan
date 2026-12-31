@@ -16,6 +16,7 @@ EOF
 # manages docker startup
 setup_docker () {
 	python manage.py migrate
+	python manage.py compilemessages
 	setup_admin
 	python manage.py runserver 0.0.0.0:8000
 }
@@ -23,6 +24,7 @@ setup_docker () {
 # setup for production
 setup_prod () {
 	python manage.py migrate
+	python manage.py compilemessages
 	python manage.py collectstatic
 	python manage.py createsuperuser
 }

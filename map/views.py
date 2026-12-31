@@ -2,6 +2,7 @@ from django.http import HttpRequest, HttpResponse
 from django.shortcuts import render
 from django.contrib import messages
 from django.conf import settings
+from django.utils.translation import gettext as _
 
 from typing import List, Dict
 from json import dumps
@@ -32,8 +33,9 @@ def index(request: HttpRequest,
         viewpoint, zoom = str_to_viewpoint(viewpoint)
     except ValueError:
         messages.error(request,
-                       'Die angegebenen Koordinaten sind nicht erreichbar.\n'
-                       + 'Karte wird auf den Koordinaten 0, 0 zentriert.')
+                       _('Die angegebenen Koordinaten sind nicht erreichbar.')
+                       + '\n'
+                       + _('Karte wird auf den Koordinaten 0, 0 zentriert.'))
         viewpoint = [0, 0]
         zoom = 14
 

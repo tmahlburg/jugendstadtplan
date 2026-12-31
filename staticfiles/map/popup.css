@@ -1,0 +1,68 @@
+/* Make Leaflet popups match the Spectre.css look of the rest of the site (#38). */
+
+.leaflet-popup-content-wrapper {
+    border-radius: 0.25rem; /* Spectre card radius */
+    box-shadow: 0 0.25rem 0.5rem rgba(48, 55, 66, 0.3); /* Spectre popover shadow */
+    font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #3b4351; /* Spectre body text color */
+}
+
+.leaflet-popup-content {
+    margin: 0;
+    line-height: 1.5rem;
+}
+
+.leaflet-popup-content a {
+    color: #5755d9; /* Spectre primary color */
+}
+
+.leaflet-popup-tip {
+    background: #fff;
+}
+
+.leaflet-popup-close-button {
+    color: #bcc3ce; /* Spectre light gray */
+}
+
+.leaflet-popup-close-button:hover {
+    color: #5755d9;
+}
+
+/* Popup contents are built from Spectre card parts, but more compact than a real card. */
+.popup-card {
+    width: 12em;
+    padding: 0.6rem;
+}
+
+.popup-card .popup-image {
+    width: 100%;
+    border-radius: 0.2rem;
+    margin-bottom: 0.4rem;
+}
+
+.popup-card .card-header {
+    padding: 0 0 0.2rem;
+}
+
+.popup-card .card-title {
+    margin-bottom: 0.2rem;
+}
+
+.popup-card .card-body {
+    padding: 0.4rem 0;
+}
+
+.popup-card .card-body p {
+    margin: 0.2rem 0;
+}
+
+.popup-card .card-footer {
+    padding: 0.4rem 0 0;
+    flex-wrap: wrap;
+}
+
+.popup-card .card-footer .btn {
+    margin-left: 0;
+    margin-right: 0.2rem;
+    margin-bottom: 0.2rem;
+}

@@ -110,3 +110,39 @@ class TestMap(TestCase):
             str_to_viewpoint('100.34,1,9')
         with self.assertRaises(ValueError):
             str_to_viewpoint('1,-90.01,14')
+
+
+class TestMapPopup(TestCase):
+    """
+    Checks that the Leaflet popups use the Spectre.css markup and stylesheet
+    of the rest of the site instead of Leaflet's default look (#38).
+    """
+    def setUp(self):
+        Location.objects.create(title='Popuport',
+                                latitude=1,
+                                longitude=2,
+                                tags='kino treff',
+                                description='Ein Kino und Treff.',
+                                homepage='http://example.com',
+                                address='Musterstraße 1',
+                                opening_hours='9-17 Uhr',
+                                is_on_placem=True,
+                                is_public=True)
+
+    def test_popup_uses_spectre_markup(self):
+        response = self.client.get('/')
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'static/map/popup.css')
+        self.assertContains(response, '<div class="popup-card">')
+        self.assertContains(response, '<div class="card-title h5">Popuport</div>')
+        self.assertContains(response, '<span class="chip">kino</span>')
+        self.assertContains(response, '<span class="chip">treff</span>')
+        self.assertContains(response, 'class="card-body"')
+        self.assertContains(response, 'class="popup-address"')
+        self.assertContains(response, 'class="popup-opening-hours"')
+        self.assertContains(response, 'class="card-footer"')
+        self.assertContains(response,
+                           'class="btn btn-link btn-sm" href="http://example.com"')
+        self.assertContains(response, 'class="btn btn-sm" href="/propose_change?id=1"')
+        self.assertNotContains(response, '<container')
+        self.assertNotContains(response, 'Tags: <i>')

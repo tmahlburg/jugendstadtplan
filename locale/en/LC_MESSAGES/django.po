@@ -1,0 +1,133 @@
+# English translations for jugendstadtplan (#21).
+# The source language is German; this catalog is used when the visitor
+# prefers English (Accept-Language or the language cookie).
+msgid ""
+msgstr ""
+"Project-Id-Version: jugendstadtplan\n"
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Alle Orte"
+msgstr "All places"
+
+msgid "Über"
+msgstr "About"
+
+msgid "Impressum"
+msgstr "Imprint"
+
+msgid "Verwaltung"
+msgstr "Administration"
+
+msgid "Orte mit folgenden Tags werden angezeigt:"
+msgstr "Places with the following tags are shown:"
+
+msgid "Alle abwählen"
+msgstr "Deselect all"
+
+msgid "Anwenden"
+msgstr "Apply"
+
+msgid "Du hast keine Tags ausgewählt. Wähle mindestens eine aus und versuch es nochmal."
+msgstr "You have not selected any tags. Select at least one tag and try again."
+
+msgid "Tags:"
+msgstr "Tags:"
+
+msgid "Öffnungszeiten:"
+msgstr "Opening hours:"
+
+msgid "Dieser Ort ist auch auf <a href=\"https://placem.de\">PLACEm</a> zu finden."
+msgstr "This place can also be found on <a href=\"https://placem.de\">PLACEm</a>."
+
+msgid "Dieser Ort ist auch auf <a href=\"https://placem.de\">PLACEm</a> zu finden"
+msgstr "This place can also be found on <a href=\"https://placem.de\">PLACEm</a>"
+
+msgid "Änderung vorschlagen"
+msgstr "Suggest a change"
+
+msgid "Auf der Karte zeigen"
+msgstr "Show on the map"
+
+msgid "Es wurden noch keine Orte hinzugefügt..."
+msgstr "No places have been added yet..."
+
+msgid "Das kann man aber ändern!"
+msgstr "You can change that!"
+
+msgid "Ort vorschlagen"
+msgstr "Suggest a place"
+
+msgid "Neuen Ort vorschlagen"
+msgstr "Suggest a new place"
+
+msgid "Hilfe"
+msgstr "Help"
+
+msgid "Vorschlagen"
+msgstr "Submit suggestion"
+
+msgid "Änderung am Ort \"{{ title }}\" vorschlagen"
+msgstr "Suggest a change for \"{{ title }}\""
+
+msgid "Hier einen neuen Ort vorschlagen"
+msgstr "Suggest a new place here"
+
+msgid "Keine Tags ausgewählt."
+msgstr "No tags selected."
+
+msgid "Tags auswählen..."
+msgstr "Select tags..."
+
+msgid "Name"
+msgstr "Name"
+
+msgid "Was macht diesen Ort besonders?"
+msgstr "What makes this place special?"
+
+msgid "Bild"
+msgstr "Picture"
+
+msgid "Homepage"
+msgstr "Homepage"
+
+msgid "Facebook"
+msgstr "Facebook"
+
+msgid "Instagram"
+msgstr "Instagram"
+
+msgid "TikTok"
+msgstr "TikTok"
+
+msgid "Twitter"
+msgstr "Twitter"
+
+msgid "Adresse"
+msgstr "Address"
+
+msgid "Öffnungszeiten"
+msgstr "Opening hours"
+
+msgid "Dieser Ort ist auf PLACEm zu finden"
+msgstr "This place is listed on PLACEm"
+
+msgid "Veröffentlicht"
+msgstr "Published"
+
+msgid "ID des zu ändernden Ortes"
+msgstr "ID of the place to change"
+
+msgid "Was sollte hier anders sein?"
+msgstr "What should be different here?"
+
+msgid "Hier kannst du Tags eintragen, die den Ort einordnen. Willst du ein Kino eintragen? Schreib \"kino\". Ist der Ort ein Treffpunkt? Schreib \"treff\". Kann man dort außerdem auch Musik machen? Schreib \"treff musik\". Tags sollten vollständig klein geschrieben werden und mehrere Tags werden durch Leerzeichen getrennt. Drücke nach einem eingegebenen Tag die Eingabetaste, um es hinzuzufügen."
+msgstr "Here you can enter tags that categorize the place. Want to add a cinema? Type \"kino\". Is the place a meeting point? Type \"treff\". Can you also make music there? Type \"treff musik\". Tags should be written entirely in lower case and several tags are separated by spaces. Press Enter after typing a tag to add it."
+
+msgid "Die angegebenen Koordinaten sind nicht erreichbar."
+msgstr "The given coordinates cannot be reached."
+
+msgid "Karte wird auf den Koordinaten 0, 0 zentriert."
+msgstr "The map is centered on the coordinates 0, 0."

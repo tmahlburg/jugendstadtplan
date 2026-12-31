@@ -17,7 +17,9 @@ var popup = L.popup();
 function onMapClick(e) {
     popup
         .setLatLng(e.latlng)
-        .setContent("<a href=\"/suggestion/?lat=" + e.latlng.lat + "&lng=" + e.latlng.lng + "\">Hier einen neuen Ort vorschlagen</a>")
+        // The link text is translated by the map template (#21).
+        .setContent("<a class=\"btn btn-primary btn-sm\" href=\"/suggestion/?lat=" + e.latlng.lat + "&lng=" + e.latlng.lng + "\">"
+                    + (window.suggestLinkText || "Hier einen neuen Ort vorschlagen") + "</a>")
         .openOn(map);
 }
 

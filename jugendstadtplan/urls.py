@@ -28,6 +28,7 @@ urlpatterns = [
     path('propose_change/', include('propose_change.urls')),
     path('', include('map.urls')),
     path('list/', include('list.urls')),
+    path('i18n/', include('django.conf.urls.i18n')),
 ]
 if settings.DEBUG:
     urlpatterns += staticfiles_urlpatterns()

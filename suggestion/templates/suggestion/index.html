@@ -1,32 +1,35 @@
 {% extends 'base.html' %}
 {% load	widget_tweaks %}
-{% block title %}Neuen Ort vorschlagen{% endblock %}
+{% load static %}
+{% load i18n %}
+{% block title %}{% translate "Neuen Ort vorschlagen" %}{% endblock %}
 
 {% block content %}
+<script src="{% static 'tag_input.js' %}"></script>
 <div class="container py-2">
 	<div class="columns">
 		<div class="column col-7 col-xl-8 col-lg-9 col-md-10 col-xs-12 col-sm-12 col-mx-auto">
-			<h1>Neuen Ort vorschlagen</h1>
+			<h1>{% translate "Neuen Ort vorschlagen" %}</h1>
 			<form method="POST"	enctype="multipart/form-data">
 				{% csrf_token %}
 				{{ form.non_field_errors }}
 				{% for field in	form %}
-					{% if not field.label == "Latitude"	and	not	field.label	== "Longitude" or not lat and not lng %}
+					{% if not field.name == 'latitude'	and	not	field.name == 'longitude' or not lat and not lng %}
 						<div class="form-group">
 							{{ field.errors	}}
 							<label for="{{ field.id_for_label }}"
-							{% if field.label == "Dieser Ort ist auf PLACEm zu finden" %}
+							{% if field.name == 'is_on_placem' %}
 								class="form-checkbox"
 							{% else	%}
 								class="form-label"
 							{% endif %}
 							>
-								{% if field.label == "Dieser Ort ist auf PLACEm zu finden" %}
+								{% if field.name == 'is_on_placem' %}
 									<i class="form-icon"></i>
 									{{ field.label }}
 							</label>
 								{% endif %}
-							{% if not field.label == "Dieser Ort ist auf PLACEm zu finden" %}
+							{% if not field.name == 'is_on_placem' %}
 										{{ field.label }}
 							</label>
 								<div class="columns">
@@ -37,7 +40,7 @@
 									{% if field.help_text %}
 										<div class="coloumn	col-auto">
 											<div class="popover	popover-left">
-												<button	class="btn btn-primary">Hilfe</button>
+												<button	class="btn btn-primary">{% translate "Hilfe" %}</button>
 												<div class="popover-container">
 													<div class="card">
 														<div class="card-body">
@@ -48,17 +51,17 @@
 											</div>
 										</div>
 									{% endif %}
-								{% if not field.label == "Dieser Ort ist auf PLACEm zu finden" %}
+								{% if not field.name == 'is_on_placem' %}
 								</div>
 								{% endif %}
 						</div>
-					{% elif	field.label	== "Latitude" %}
+					{% elif field.name == 'latitude' %}
 						<input type="hidden" name="latitude" value="{{ lat	}}"	/>
-					{% elif	field.label	== "Longitude" %}
+					{% elif field.name == 'longitude' %}
 						<input type="hidden" name="longitude" value="{{	lng	 }}" />
 					{% endif %}
 				{% endfor %}
-				<button	type="submit" class="btn btn-primary">Vorschlagen</button>
+				<button	type="submit" class="btn btn-primary">{% translate "Vorschlagen" %}</button>
 			</form>
 		</div>
 	</div>
